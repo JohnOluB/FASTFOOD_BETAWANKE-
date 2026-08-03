@@ -14,9 +14,9 @@ export const WhatsAppButton: React.FC<WhatsAppButtonProps> = ({
   const waUrl = `https://wa.me/2349069687025?text=${encodedMsg}`;
 
   return (
-    <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-2">
-      <div className="bg-white text-[#221C18] px-4 py-2 rounded-t-xl rounded-bl-xl shadow-2xl text-xs sm:text-sm font-black flex items-center gap-1.5 border border-gray-200 animate-bounce">
-        <span>Hungry? Chop Beta food now! 😋</span>
+    <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex flex-col items-end gap-2 max-w-[calc(100vw-2rem)]">
+      <div className="bg-white text-[#221C18] px-3 sm:px-4 py-1.5 sm:py-2 rounded-t-xl rounded-bl-xl shadow-2xl text-[11px] sm:text-sm font-black flex items-center gap-1.5 border border-gray-200 animate-bounce max-w-full">
+        <span className="truncate">Hungry? Chop Beta food now! 😋</span>
         {cartCount > 0 && (
           <span className="bg-[#D0291C] text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full">
             {cartCount} in cart
@@ -28,7 +28,7 @@ export const WhatsAppButton: React.FC<WhatsAppButtonProps> = ({
         href={waUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="group relative bg-[#2E7D32] hover:bg-[#256629] text-white p-4 sm:p-4 rounded-full shadow-2xl flex items-center justify-center border-4 border-[#221C18] transition-all transform hover:scale-110 active:scale-95"
+        className="group relative bg-[#2E7D32] hover:bg-[#256629] text-white p-3.5 sm:p-4 rounded-full shadow-2xl flex items-center justify-center border-4 border-[#221C18] transition-all transform hover:scale-110 active:scale-95"
         aria-label="Order via WhatsApp"
       >
         <MessageCircle className="w-7 h-7 sm:w-8 sm:h-8 fill-current text-white" />

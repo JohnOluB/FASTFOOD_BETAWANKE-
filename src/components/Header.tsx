@@ -10,7 +10,7 @@ interface HeaderProps {
 export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab, cartCount }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  const navItems = [
+  const navItems: { id: string; label: string; badge?: number | null }[] = [
     { id: 'home', label: 'Home' },
     { id: 'menu', label: 'Menu' },
     { id: 'reserve', label: 'Reserve' },

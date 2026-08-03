@@ -122,7 +122,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             </div>
 
             {/* Right Column: Artistic Overlapping Featured Dish Cards */}
-            <div className="lg:col-span-5 relative bg-[#1a1512] border border-white/10 p-6 sm:p-8 rounded-3xl shadow-2xl overflow-hidden flex flex-col justify-center">
+            <div className="lg:col-span-5 relative bg-[#1a1512] border border-white/10 p-4 sm:p-8 rounded-3xl shadow-2xl overflow-hidden flex flex-col justify-center">
               {/* Radial Blur Glow Ambient Spotlights */}
               <div className="absolute inset-0 overflow-hidden pointer-events-none">
                 <div className="absolute -top-20 -right-20 w-80 h-80 bg-[#D0291C] rounded-full blur-[100px] opacity-25"></div>
@@ -133,7 +133,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 {/* Card 1: The Signature */}
                 <div
                   onClick={() => setActiveTab('menu')}
-                  className="bg-[#221C18] border border-white/10 p-4 rounded-2xl transform -rotate-2 shadow-2xl hover:rotate-0 hover:scale-102 transition-all cursor-pointer group"
+                  className="bg-[#221C18] border border-white/10 p-4 rounded-2xl transform-none sm:transform sm:-rotate-2 shadow-2xl hover:rotate-0 hover:scale-102 transition-all cursor-pointer group"
                 >
                   <div className="flex justify-between items-start mb-1.5">
                     <span className="bg-[#D0291C] text-white text-[10px] px-2.5 py-0.5 rounded-full font-black uppercase tracking-wider">
@@ -154,7 +154,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 {/* Card 2: Protein */}
                 <div
                   onClick={() => setActiveTab('menu')}
-                  className="bg-[#221C18] border border-white/10 p-4 rounded-2xl sm:translate-x-6 rotate-3 shadow-2xl hover:rotate-0 hover:scale-102 transition-all cursor-pointer group"
+                  className="bg-[#221C18] border border-white/10 p-4 rounded-2xl transform-none sm:transform sm:translate-x-6 sm:rotate-3 shadow-2xl hover:rotate-0 hover:scale-102 transition-all cursor-pointer group"
                 >
                   <div className="flex justify-between items-start mb-1.5">
                     <span className="bg-[#E66A1F] text-white text-[10px] px-2.5 py-0.5 rounded-full font-black uppercase tracking-wider">
@@ -175,7 +175,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 {/* Card 3: Rice */}
                 <div
                   onClick={() => setActiveTab('menu')}
-                  className="bg-[#221C18] border border-white/10 p-4 rounded-2xl transform -rotate-1 shadow-2xl hover:rotate-0 hover:scale-102 transition-all cursor-pointer group"
+                  className="bg-[#221C18] border border-white/10 p-4 rounded-2xl transform-none sm:transform sm:-rotate-1 shadow-2xl hover:rotate-0 hover:scale-102 transition-all cursor-pointer group"
                 >
                   <div className="flex justify-between items-start mb-1.5">
                     <span className="bg-white/10 text-white text-[10px] px-2.5 py-0.5 rounded-full font-black uppercase tracking-wider border border-white/10">
