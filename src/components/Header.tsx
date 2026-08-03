@@ -13,7 +13,6 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab, cartCou
   const navItems = [
     { id: 'home', label: 'Home' },
     { id: 'menu', label: 'Menu' },
-    { id: 'order', label: 'Order', badge: cartCount > 0 ? cartCount : null },
     { id: 'reserve', label: 'Reserve' },
     { id: 'about', label: 'About' },
     { id: 'contact', label: 'Contact' },
@@ -80,18 +79,13 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab, cartCou
         </nav>
 
         {/* Action Buttons */}
-        <div className="hidden sm:flex items-center gap-3">
-          <div className="bg-[#2E7D32] px-3.5 py-1.5 rounded-full text-[10px] font-bold flex items-center gap-2 border border-white/20 shadow-md">
-            <div className="w-2 h-2 rounded-full bg-white animate-pulse"></div>
-            <span>OPEN NOW</span>
-          </div>
-          
+        <div className="hidden sm:flex items-center gap-3"> 
           <button
             onClick={() => handleNavClick('order')}
             className="relative flex items-center gap-2 bg-[#D0291C] hover:bg-[#b02217] text-white px-4 py-2 rounded-lg font-black text-sm uppercase tracking-tight shadow-md transition-all active:scale-95"
           >
             <ShoppingBag className="w-4 h-4" />
-            <span>Cart</span>
+            <span>Order</span>
             {cartCount > 0 && (
               <span className="bg-[#F3A723] text-[#221C18] font-black text-xs px-2 py-0.5 rounded-full">
                 {cartCount}
@@ -102,19 +96,6 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab, cartCou
 
         {/* Mobile Menu Trigger */}
         <div className="flex md:hidden items-center gap-2">
-          <button
-            onClick={() => handleNavClick('order')}
-            className="relative p-2 text-white bg-[#D0291C] rounded-lg"
-            aria-label="Cart"
-          >
-            <ShoppingBag className="w-5 h-5" />
-            {cartCount > 0 && (
-              <span className="absolute -top-1.5 -right-1.5 bg-[#F3A723] text-[#221C18] font-black text-[10px] w-5 h-5 rounded-full flex items-center justify-center border-2 border-[#221C18]">
-                {cartCount}
-              </span>
-            )}
-          </button>
-
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             className="p-2.5 rounded-lg text-gray-300 hover:text-white bg-white/10 focus:outline-none"

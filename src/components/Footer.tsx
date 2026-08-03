@@ -140,17 +140,6 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab }) => {
               <button onClick={() => setActiveTab('reserve')} className="text-left hover:text-[#F3A723]">
                 🍽️ Reserve Table / Family Feast
               </button>
-              <button onClick={() => setActiveTab('brand-sheet')} className="text-left hover:text-[#F3A723] flex items-center gap-1 text-[#E66A1F]">
-                <Code2 className="w-3.5 h-3.5" />
-                <span>Brand Sheet & Gemini AI Caption Generator</span>
-              </button>
-              <button
-                onClick={() => setShowEmbedModal(true)}
-                className="mt-2 text-left bg-white/5 hover:bg-white/10 text-[#F3A723] border border-white/10 px-3 py-1.5 rounded text-xs font-bold inline-flex items-center gap-1.5"
-              >
-                <Code2 className="w-3.5 h-3.5" />
-                <span>Get HTML Footer Embed Snippet</span>
-              </button>
             </div>
           </div>
         </div>
@@ -165,39 +154,6 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab }) => {
           </p>
         </div>
       </div>
-
-      {/* HTML Footer Embed Snippet Modal */}
-      {showEmbedModal && (
-        <div className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
-          <div className="bg-[#221C18] border border-[#E66A1F] rounded-2xl p-6 max-w-lg w-full text-left space-y-4 shadow-2xl relative">
-            <button
-              onClick={() => setShowEmbedModal(false)}
-              className="absolute top-4 right-4 text-gray-400 hover:text-white"
-            >
-              <X className="w-5 h-5" />
-            </button>
-            <div className="flex items-center gap-2">
-              <Code2 className="w-5 h-5 text-[#F3A723]" />
-              <h3 className="font-bold text-lg text-white">Developer HTML Embed Snippet</h3>
-            </div>
-            <p className="text-xs text-gray-300">
-              Copy this HTML snippet to embed the official Fastfood Betawanke widget on external websites:
-            </p>
-            <pre className="bg-black/60 p-3 rounded-lg text-xs font-mono text-green-400 overflow-x-auto whitespace-pre-wrap border border-white/10">
-              {embedCodeSnippet}
-            </pre>
-            <div className="flex justify-end gap-2 pt-2">
-              <button
-                onClick={handleCopyEmbed}
-                className="bg-[#D0291C] hover:bg-[#b02217] text-white px-4 py-2 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-colors"
-              >
-                {copied ? <Check className="w-4 h-4 text-green-400" /> : <Copy className="w-4 h-4" />}
-                <span>{copied ? 'Copied Snippet!' : 'Copy HTML Code'}</span>
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
     </footer>
   );
 };
