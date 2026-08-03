@@ -109,6 +109,24 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab, cartCou
       {/* Mobile Drawer Menu */}
       {mobileMenuOpen && (
         <div className="md:hidden bg-[#221C18] border-b border-[#E66A1F]/30 px-4 py-4 space-y-2 animate-fadeIn">
+          {/* Order Page direct access button */}
+          <button
+            onClick={() => handleNavClick('order')}
+            className={`w-full flex items-center justify-between px-4 py-3 rounded-xl font-black text-left transition-all mb-1 ${
+              activeTab === 'order'
+                ? 'bg-[#D0291C] text-white shadow-md'
+                : 'bg-[#D0291C]/20 border border-[#D0291C]/50 text-white hover:bg-[#D0291C]/30'
+            }`}
+          >
+            <div className="flex items-center gap-2.5">
+              <ShoppingBag className="w-5 h-5 text-[#F3A723]" />
+              <span className="uppercase tracking-tight text-sm">Order / View Cart</span>
+            </div>
+            <span className="bg-[#F3A723] text-[#221C18] font-black text-xs px-2.5 py-0.5 rounded-full">
+              {cartCount > 0 ? `${cartCount} ${cartCount === 1 ? 'item' : 'items'}` : '0 items'}
+            </span>
+          </button>
+
           {navItems.map((item) => {
             const isActive = activeTab === item.id;
             return (

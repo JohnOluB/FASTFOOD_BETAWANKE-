@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Flame, Star, Plus, Minus, Check } from 'lucide-react';
+import { Flame, Star, Plus, Minus, Check, ShoppingBag, ArrowRight } from 'lucide-react';
 import { MenuItem } from '../types';
 import { formatPrice } from './CurrencyToggle';
 
@@ -7,9 +7,10 @@ interface MenuCardProps {
   item: MenuItem;
   currency: 'NGN' | 'USD';
   onAddToCart: (item: MenuItem, quantity: number, selectedSwallow?: string) => void;
+  onGoToOrder?: () => void;
 }
 
-export const MenuCard: React.FC<MenuCardProps> = ({ item, currency, onAddToCart }) => {
+  const MenuCardComponent: React.FC<MenuCardProps> = ({ item, currency, onAddToCart, onGoToOrder }) => {
   const [quantity, setQuantity] = useState(1);
   const [selectedSwallow, setSelectedSwallow] = useState<string | undefined>(
     item.swallowOptions && item.swallowOptions.length > 0 ? item.swallowOptions[0] : undefined
@@ -19,7 +20,15 @@ export const MenuCard: React.FC<MenuCardProps> = ({ item, currency, onAddToCart 
   const handleAdd = () => {
     onAddToCart(item, quantity, selectedSwallow);
     setAdded(true);
-    setTimeout(() => setAdded(false), 1800);
+    setTimeout(() => setAdded(false), 3000);
+  };
+
+  const handleButtonClick = () => {
+    if (added && onGoToOrder) {
+      onGoToOrder();
+    } else {
+      handleAdd();
+    }
   };
 
   return (
@@ -50,6 +59,20 @@ export const MenuCard: React.FC<MenuCardProps> = ({ item, currency, onAddToCart 
               </span>
             )}
           </div>
+
+          {/* Order Page Shortcut Badge Top Right */}
+          {onGoToOrder && (
+            <div className="absolute top-3 right-3 z-10">
+              <button
+                onClick={onGoToOrder}
+                className="bg-[#221C18]/90 hover:bg-[#D0291C] text-[#F3A723] hover:text-white text-[10px] font-bold px-2.5 py-1 rounded-full backdrop-blur-sm border border-white/20 flex items-center gap-1 transition-all shadow-md active:scale-95"
+                title="Go to Order Page"
+              >
+                <ShoppingBag className="w-3 h-3 text-[#F3A723]" />
+                <span>Order Page</span>
+              </button>
+            </div>
+          )}
 
           {/* Category Tag */}
           <div className="absolute bottom-3 left-3 z-10">
@@ -101,6 +124,23 @@ export const MenuCard: React.FC<MenuCardProps> = ({ item, currency, onAddToCart 
             </div>
           )}
 
+          {/* Added to cart quick feedback banner with Order link */}
+          {added && (
+            <div className="bg-[#2E7D32]/25 border border-[#2E7D32]/60 p-2 rounded-xl flex items-center justify-between text-[11px] font-bold text-white">
+              <span className="flex items-center gap-1 text-green-400">
+                <Check className="w-3.5 h-3.5" /> Added to cart
+              </span>
+              {onGoToOrder && (
+                <button
+                  onClick={onGoToOrder}
+                  className="text-[#F3A723] hover:text-white underline font-black flex items-center gap-0.5"
+                >
+                  <span>Checkout →</span>
+                </button>
+              )}
+            </div>
+          )}
+
           {/* Ingredients list pills */}
           {item.ingredients && item.ingredients.length > 0 && (
             <div className="flex flex-wrap gap-1 pt-1">
@@ -142,17 +182,17 @@ export const MenuCard: React.FC<MenuCardProps> = ({ item, currency, onAddToCart 
 
         {/* Add to Order Button */}
         <button
-          onClick={handleAdd}
+          onClick={handleButtonClick}
           className={`flex-1 py-2.5 px-3 rounded-xl font-black text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 shadow-md transition-all transform active:scale-95 min-h-[44px] ${
             added
-              ? 'bg-[#2E7D32] text-white'
+              ? 'bg-[#2E7D32] text-white hover:bg-[#256629]'
               : 'bg-[#D0291C] hover:bg-[#b02217] text-white'
           }`}
         >
           {added ? (
             <>
               <Check className="w-4 h-4" />
-              <span>Added!</span>
+              <span>{onGoToOrder ? 'Added! View Order →' : 'Added!'}</span>
             </>
           ) : (
             <>
@@ -165,3 +205,5 @@ export const MenuCard: React.FC<MenuCardProps> = ({ item, currency, onAddToCart 
     </div>
   );
 };
+
+export const MenuCard = React.memo(MenuCardComponent);

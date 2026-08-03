@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import { Search, Flame, Star, Plus, Utensils, X, Check } from 'lucide-react';
 import { MenuItem, MenuCategory } from '../types';
 import { MenuCard } from '../components/MenuCard';
@@ -10,6 +10,7 @@ interface MenuPageProps {
   setCurrency: (c: 'NGN' | 'USD') => void;
   onAddToCart: (item: MenuItem, quantity: number, selectedSwallow?: string) => void;
   onAddCustomMenuItem: (item: MenuItem) => void;
+  onGoToOrder?: () => void;
 }
 
 export const MenuPage: React.FC<MenuPageProps> = ({
@@ -18,6 +19,7 @@ export const MenuPage: React.FC<MenuPageProps> = ({
   setCurrency,
   onAddToCart,
   onAddCustomMenuItem,
+  onGoToOrder,
 }) => {
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
@@ -43,7 +45,8 @@ export const MenuPage: React.FC<MenuPageProps> = ({
     'Value Combos & Boxes',
   ];
 
-  const filteredItems = menuItems.filter((item) => {
+  const filteredItems = useMemo(() => {
+    return menuItems.filter((item) => {
     const matchesSearch =
       item.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
       item.description.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -55,6 +58,7 @@ export const MenuPage: React.FC<MenuPageProps> = ({
 
     return matchesSearch && matchesCategory && matchesPopular && matchesSpicy;
   });
+}, [menuItems, searchTerm, selectedCategory, filterPopular, filterSpicy])
 
   const handleCreateCustomItem = (e: React.FormEvent) => {
     e.preventDefault();
@@ -206,6 +210,7 @@ export const MenuPage: React.FC<MenuPageProps> = ({
               item={item}
               currency={currency}
               onAddToCart={onAddToCart}
+              onGoToOrder={onGoToOrder}
             />
           ))}
         </div>
@@ -321,3 +326,4 @@ export const MenuPage: React.FC<MenuPageProps> = ({
     </div>
   );
 };
+

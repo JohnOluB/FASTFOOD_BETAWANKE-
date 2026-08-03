@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { MenuItem, CartItem } from './types';
 import { INITIAL_MENU_ITEMS } from './data/menu';
 import { Header } from './components/Header';
@@ -35,7 +35,7 @@ export default function App() {
   }, [cart]);
 
   // Handler: Add dish to cart
-  const handleAddToCart = (item: MenuItem, quantity: number = 1, selectedSwallow?: string) => {
+  const handleAddToCart = useCallback((item: MenuItem, quantity: number = 1, selectedSwallow?: string) => {
     setCart((prevCart) => {
       const existingIndex = prevCart.findIndex(
         (c) => c.item.id === item.id && c.selectedSwallow === selectedSwallow
@@ -49,10 +49,15 @@ export default function App() {
         return [...prevCart, { item, quantity, selectedSwallow }];
       }
     });
-  };
+  }, []);
+
+  // Handler: Remove item from cart
+  const handleRemoveItem = useCallback((index: number) => {
+    setCart((prevCart) => prevCart.filter((_, i) => i !== index));
+  }, []);
 
   // Handler: Update cart item quantity
-  const handleUpdateQuantity = (index: number, newQty: number) => {
+  const handleUpdateQuantity = useCallback((index: number, newQty: number) => {
     if (newQty <= 0) {
       handleRemoveItem(index);
       return;
@@ -62,25 +67,20 @@ export default function App() {
       updated[index].quantity = newQty;
       return updated;
     });
-  };
-
-  // Handler: Remove item from cart
-  const handleRemoveItem = (index: number) => {
-    setCart((prevCart) => prevCart.filter((_, i) => i !== index));
-  };
+  }, [handleRemoveItem]);
 
   // Handler: Clear entire cart
-  const handleClearCart = () => {
+  const handleClearCart = useCallback(() => {
     setCart([]);
-  };
+  }, []);
 
   // Handler: Add dynamic custom menu item
-  const handleAddCustomMenuItem = (newItem: MenuItem) => {
+  const handleAddCustomMenuItem = useCallback((newItem: MenuItem) => {
     setMenuItems((prev) => [newItem, ...prev]);
-  };
+  }, []);
 
   const totalCartCount = cart.reduce((acc, curr) => acc + curr.quantity, 0);
-
+  const handleGoToOrder = useCallback(() => setActiveTab('order'), []);
   return (
     <div className="min-h-screen flex flex-col bg-[#221C18] text-white font-sans selection:bg-[#D0291C] selection:text-white">
       {/* Top Header Navigation */}
@@ -108,6 +108,7 @@ export default function App() {
             setCurrency={setCurrency}
             onAddToCart={handleAddToCart}
             onAddCustomMenuItem={handleAddCustomMenuItem}
+            onGoToOrder={handleGoToOrder}
           />
         )}
 

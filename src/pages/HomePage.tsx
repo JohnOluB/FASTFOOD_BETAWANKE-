@@ -132,7 +132,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               <div className="relative z-10 w-full space-y-4">
                 {/* Card 1: The Signature */}
                 <div
-                  onClick={() => setActiveTab('menu')}
+                  onClick={() => setActiveTab('order')}
                   className="bg-[#221C18] border border-white/10 p-4 rounded-2xl transform-none sm:transform sm:-rotate-2 shadow-2xl hover:rotate-0 hover:scale-102 transition-all cursor-pointer group"
                 >
                   <div className="flex justify-between items-start mb-1.5">
@@ -149,11 +149,17 @@ export const HomePage: React.FC<HomePageProps> = ({
                   <p className="text-xs text-gray-300 mt-1 leading-snug">
                     Hot velvety dark yam flour served with silky Ewedu & creamy Gbegiri.
                   </p>
+                  <div className="mt-2 pt-2 border-t border-white/10 flex justify-between items-center text-[11px]">
+                    <span className="text-gray-400">Order directly</span>
+                    <span className="text-[#F3A723] font-black group-hover:translate-x-1 transition-transform flex items-center gap-0.5">
+                      Order Page →
+                    </span>
+                  </div>
                 </div>
 
                 {/* Card 2: Protein */}
                 <div
-                  onClick={() => setActiveTab('menu')}
+                  onClick={() => setActiveTab('order')}
                   className="bg-[#221C18] border border-white/10 p-4 rounded-2xl transform-none sm:transform sm:translate-x-6 sm:rotate-3 shadow-2xl hover:rotate-0 hover:scale-102 transition-all cursor-pointer group"
                 >
                   <div className="flex justify-between items-start mb-1.5">
@@ -170,11 +176,17 @@ export const HomePage: React.FC<HomePageProps> = ({
                   <p className="text-xs text-gray-300 mt-1 leading-snug">
                     Tender, slow-cooked local goat meat steeped in spicy peppered broth.
                   </p>
+                  <div className="mt-2 pt-2 border-t border-white/10 flex justify-between items-center text-[11px]">
+                    <span className="text-gray-400">Order directly</span>
+                    <span className="text-[#F3A723] font-black group-hover:translate-x-1 transition-transform flex items-center gap-0.5">
+                      Order Page →
+                    </span>
+                  </div>
                 </div>
 
                 {/* Card 3: Rice */}
                 <div
-                  onClick={() => setActiveTab('menu')}
+                  onClick={() => setActiveTab('order')}
                   className="bg-[#221C18] border border-white/10 p-4 rounded-2xl transform-none sm:transform sm:-rotate-1 shadow-2xl hover:rotate-0 hover:scale-102 transition-all cursor-pointer group"
                 >
                   <div className="flex justify-between items-start mb-1.5">
@@ -191,6 +203,12 @@ export const HomePage: React.FC<HomePageProps> = ({
                   <p className="text-xs text-gray-300 mt-1 leading-snug">
                     Firewood infused rice with smoked peppers, dodo, and slaw.
                   </p>
+                  <div className="mt-2 pt-2 border-t border-white/10 flex justify-between items-center text-[11px]">
+                    <span className="text-gray-400">Order directly</span>
+                    <span className="text-[#F3A723] font-black group-hover:translate-x-1 transition-transform flex items-center gap-0.5">
+                      Order Page →
+                    </span>
+                  </div>
                 </div>
               </div>
             </div>
@@ -227,6 +245,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               item={item}
               currency={currency}
               onAddToCart={onAddToCart}
+              onGoToOrder={() => setActiveTab('order')}
             />
           ))}
         </div>
